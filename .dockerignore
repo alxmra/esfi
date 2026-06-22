@@ -1,0 +1,10 @@
+.venv
+.rasa
+models
+**/__pycache__
+*.pyc
+.git
+docs
+webui/node_modules
+webui/dist
+README.md

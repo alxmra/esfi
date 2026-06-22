@@ -1,0 +1,504 @@
+nlu:
+# Exemplos de treino de NLU. Entidades marcadas com [valor](tipo)
+
+- intent: saudar
+  examples: |
+    - olá
+    - bom dia
+    - boa tarde
+    - boa noite
+    - viva
+    - oi
+    - olá, preciso de ajuda
+
+- intent: despedir
+  examples: |
+    - adeus
+    - até já
+    - tchau
+    - xau
+
+- intent: afirmar
+  examples: |
+    - sim
+    - claro
+    - exatamente
+    - pode ser
+    - está bem
+    - quero sim
+
+- intent: negar
+  examples: |
+    - não
+    - nem por isso
+    - agora não
+    - deixa estar
+
+- intent: agradecer
+  examples: |
+    - obrigado
+    - obrigada
+    - muito obrigado
+    - agradeço
+    - thanks
+    - thank you
+    - thank u
+
+- intent: ajuda
+  examples: |
+    - ajuda
+    - o que sabes fazer?
+    - em que me podes ajudar?
+    - quais são as opções?
+
+- intent: listar_lojas
+  examples: |
+    - que lojas existem?
+    - mostra-me as lojas
+    - quais são as lojas do centro comercial
+    - lojas no [piso 1](floor)
+    - que lojas há no [piso 2](floor)
+    - lista de lojas
+    - lojas de [roupa](category)
+    - lojas de [tecnologia](category)
+    - mostra lojas de [moda](category)
+    - lojas no [piso 0](floor)
+    - quero ver lojas
+
+- intent: procurar_categoria
+  examples: |
+    - onde compro [roupa](category)?
+    - procuro [tecnologia](category)
+    - quero [eletrónica](category)
+    - lojas [generalistas](category)
+    - há lojas [misc](category)?
+    - onde há [calçado](category)?
+    - preciso de [desporto](category)
+    - como posso chegar a uma loja de [eletrodomésticos](category)?
+    - como chego a uma loja de [tecnologia](category)?
+    - onde fica uma loja de [eletrodomésticos](category)?
+    - quero ir a uma loja de [roupa](category)
+    - procuro uma loja de [calçado](category)
+    - onde encontro lojas de [eletrónica](category)?
+
+- intent: info_loja
+  examples: |
+    - onde fica a [Fnac](place)?
+    - informação sobre a [Zara](place)
+    - a [Worten](place) fica em que piso?
+    - horário da [Bershka](place)
+    - quero saber da loja [Primark](place)
+    - onde está a [Apple Store](place)?
+    - a [Continente](place) tem que andar?
+    - fala-me da [Sport Zone](place)
+
+- intent: info_piso
+  examples: |
+    - o que há no [piso 1](floor)?
+    - o que tem o [piso 2](floor)
+    - descreve o [piso 0](floor)
+    - o que fica no [piso 3](floor)
+    - o que existe no [piso -1](floor)
+
+- intent: info_restauracao
+  examples: |
+    - onde posso comer?
+    - zona de restauração
+    - praça de alimentação
+    - quero comer [pizza](food)
+    - há [sushi](food)?
+    - restaurantes
+    - onde como [hambúrgueres](food)
+    - sítios para comer
+    - há mesas para me sentar?
+    - onde me sento a comer?
+
+- intent: info_estacionamento
+  examples: |
+    - onde estaciono?
+    - estacionamento
+    - parque de estacionamento
+    - em que piso deixo o carro
+    - quanto custa estacionar
+    - onde está o meu carro
+    - lugares de estacionamento
+
+- intent: info_facility
+  examples: |
+    - onde fica a [casa de banho](facility)?
+    - preciso da [casa de banho](facility)
+    - onde estão os [wc](facility)
+    - onde é a [saída de emergência](facility)?
+    - onde está a [saída](facility)
+    - onde é a [entrada](facility)
+    - onde fica o [balcão de informações](facility)
+    - há [fraldário](facility)?
+    - onde estão as [escadas rolantes](facility)
+    - onde está o [elevador](facility)
+
+- intent: pedir_direcoes
+  examples: |
+    - como chego à [Fnac](place)?
+    - leva-me à [Zara](place)
+    - direções para a [casa de banho](facility)
+    - como vou para o [piso 2](floor)
+    - como posso chegar ao [piso 1](floor)
+    - como posso encontrar o [piso 1](floor)
+    - como encontro o [piso 2](floor)
+    - onde fica o [piso 3](floor)
+    - como chego ao [piso 0](floor)
+    - guia-me até à [saída de emergência](facility)
+    - como chego ao [estacionamento](facility)
+    - quero ir à [Worten](place)
+    - indica-me o caminho para a [praça de alimentação](facility)
+    - estou no [piso 1](floor), como posso chegar à restauração?
+    - estou no [piso 1](floor) e quero ir à [Fnac](place)
+    - fui para o [piso 0](floor), como chego à [casa de banho](facility)?
+    - agora estou no [piso 2](floor), como vou para a [Zara](place)?
+    - estou no [piso 3](floor), como chego ao [estacionamento](facility)?
+    - cheguei ao [piso 1](floor), leva-me à [Worten](place)
+
+- intent: navegar
+  examples: |
+    - quero mudar de zona
+    - mudar de sala
+    - ir para outro piso
+    - navegar
+    - levar-me para o [Piso 1 - Tecnologia](room)
+    - estou agora no [Piso 2 - Restauração](room)
+    - fui para o [piso 1](floor)
+    - estou no [piso 1](floor)
+    - estou agora no [piso 2](floor)
+    - cheguei ao [piso 3](floor)
+    - mudei-me para o [piso 2](floor)
+    - já estou no [piso 0](floor)
+    - passei para o [piso 1](floor)
+    - agora estou no [piso 3](floor)
+
+- intent: onde_estou
+  examples: |
+    - onde estou?
+    - em que zona estou
+    - qual é a minha localização
+    - em que piso estou
+
+- intent: faq_sala
+  examples: |
+    - o que posso fazer aqui?
+    - o que há nesta zona?
+    - conta-me sobre esta sala
+    - informação desta zona
+    - o que tem este piso onde estou
+
+- intent: ver_alertas
+  examples: |
+    - há avisos?
+    - mostra os alertas
+    - avisos ativos
+    - alertas do edifício
+    - há alguma chamada?
+    - notificações
+
+- intent: responder_chamada
+  examples: |
+    - vou já para lá
+    - como chego à receção?
+    - guia-me até ao meu carro
+    - onde é a receção?
+    - encaminha-me para o meu lugar
+    - a matrícula [00-AA-00](carplate) é minha
+
+- intent: fora_de_escopo
+  examples: |
+    - qual é o sentido da vida
+    - conta uma piada
+    - que tempo faz amanhã
+    - quem ganhou o jogo ontem
+
+- intent: comprar
+  examples: |
+    - quero comprar
+    - quero comprar uma coisa
+    - fazer uma compra
+    - comprar na [Fnac](place)
+    - quero comprar na [Worten](place)
+    - comprar artigos na [Zara](place)
+    - gostava de comprar no [Continente](place)
+    - quero fazer compras
+
+- intent: informar
+  examples: |
+    - quero [2](quantidade)
+    - [3](quantidade) unidades
+    - o artigo [Auscultadores Bluetooth](item)
+    - quero [Cabo USB-C](item)
+    - leva [Torradeira](item)
+
+- intent: reservar
+  examples: |
+    - quero reservar uma mesa
+    - reservar mesa
+    - dá para reservar lugar para comer
+    - reservar na [Esplanada interior](area)
+    - quero uma mesa no [Terraço com mesas](area)
+    - reservar mesa para 4
+
+- intent: ver_mesas
+  examples: |
+    - que mesas estão livres
+    - ver ocupação das áreas
+    - quantas pessoas há na praça de alimentação
+    - há lugares para sentar
+    - como estão as zonas de mesas
+    - está cheio onde se come
+
+- intent: checkin_area
+  examples: |
+    - vou para a [Esplanada interior](area)
+    - estou a ir para o [Terraço com mesas](area)
+    - vou sentar-me na [Praça de Alimentação](area)
+    - dirijo-me à [Zona de mesas central](area)
+
+- intent: sentir_sorte
+  examples: |
+    - sinto-me com sorte
+    - sugere um sítio aleatório
+    - surpreende-me
+    - não sei onde ir, escolhe tu
+    - dá-me uma sugestão ao calhas
+    - i feel lucky
+
+- intent: guardar_carro
+  examples: |
+    - estacionei na [Zona B](parking)
+    - o meu carro está na [Zona C](parking)
+    - deixei o carro na [Zona A](parking)
+    - estacionei na [Zona B](parking) com a matrícula [12-AB-34](carplate)
+    - guarda onde estacionei
+
+- intent: onde_estacionei
+  examples: |
+    - onde estacionei o carro
+    - onde está o meu carro
+    - em que zona deixei o carro
+    - ajuda-me a encontrar o carro
+
+- intent: adicionar_destino
+  examples: |
+    - lembra-me de ir à [Fnac](place)
+    - tenho de ir à [Zara](place)
+    - adiciona a [Worten](place) aos meus sítios
+    - quero visitar depois o [Continente](place)
+    - guarda que tenho de ir à [Apple Store](place)
+
+- intent: meus_destinos
+  examples: |
+    - quais são os meus destinos
+    - onde tenho de ir
+    - mostra a minha lista de sítios
+    - que sítios guardei
+
+- intent: ver_agenda
+  examples: |
+    - qual é a agenda da semana
+    - que eventos há
+    - o que há hoje
+    - há atividades [Sábado](dia)
+    - eventos de [Sexta](dia)
+    - programa do centro comercial
+
+# Os intents admin_* são acionados só por payload (/admin_*) da consola de
+# Admin. Sem exemplos de texto livre, o NLU nunca os classifica numa frase
+# de utilizador
+
+# Lookup tables, regex e sinónimos para o RegexEntityExtractor
+
+- lookup: place
+  examples: |
+    - Zara
+    - Bershka
+    - Pull&Bear
+    - Primark
+    - Mango
+    - H&M
+    - Sport Zone
+    - Fnac
+    - Worten
+    - Apple Store
+    - Rádio Popular
+    - Vodafone
+    - NOS
+    - Continente
+    - Note!
+    - Tiger
+    - Wells
+    - Parfois
+    - Salsa
+    - McDonald's
+    - Burger King
+    - Telepizza
+    - H3
+    - Vitaminas
+
+- lookup: item
+  examples: |
+    - Auscultadores Bluetooth
+    - Coluna portátil
+    - Livro best-seller
+    - Cabo USB-C
+    - Cartão de oferta
+    - Torradeira
+    - Aspirador
+    - Televisor 43 polegadas
+    - Powerbank
+    - T-shirt
+    - Calças de ganga
+    - Casaco
+    - Camisa
+    - Cabaz de fruta
+    - Pack de água
+    - Café 250g
+    - Chocolate
+    - Menu Big Mac
+    - McMenu CBO
+    - Sundae
+    - Batatas grandes
+
+- lookup: area
+  examples: |
+    - Praça de Alimentação (Piso 2)
+    - Esplanada interior (Piso 2)
+    - Zona de mesas central (Piso 2)
+    - Terraço com mesas (Piso 3)
+    - Praça de Alimentação
+    - Esplanada interior
+    - Terraço com mesas
+
+- lookup: parking
+  examples: |
+    - Zona A
+    - Zona B
+    - Zona C
+
+- lookup: dia
+  examples: |
+    - Segunda
+    - Terça
+    - Quarta
+    - Quinta
+    - Sexta
+    - Sábado
+    - Domingo
+
+- lookup: category
+  examples: |
+    - roupa
+    - moda
+    - calçado
+    - tecnologia
+    - eletrónica
+    - eletronica
+    - eletrodomésticos
+    - eletrodomesticos
+    - desporto
+    - generalista
+    - generalistas
+    - misc
+    - diversos
+    - restauracao
+    - restauração
+
+- lookup: facility
+  examples: |
+    - casa de banho
+    - casas de banho
+    - wc
+    - sanitários
+    - saída de emergência
+    - saída de emergencia
+    - saida de emergencia
+    - saída
+    - saida
+    - entrada
+    - estacionamento
+    - parque
+    - balcão de informações
+    - balcao de informacoes
+    - receção
+    - rececao
+    - fraldário
+    - fraldario
+    - elevador
+    - escadas rolantes
+    - praça de alimentação
+    - praca de alimentacao
+
+- lookup: floor
+  examples: |
+    - piso -1
+    - piso 0
+    - piso 1
+    - piso 2
+    - piso 3
+    - rés do chão
+    - cave
+
+- lookup: food
+  examples: |
+    - pizza
+    - sushi
+    - hambúrgueres
+    - hamburgueres
+    - hambúrguer
+    - francesinha
+    - sandes
+    - sumos
+    - gelados
+    - café
+    - massas
+
+# Regex para matrícula portuguesa
+- regex: carplate
+  examples: |
+    - \b[A-Za-z0-9]{2}-[A-Za-z0-9]{2}-[A-Za-z0-9]{2}\b
+
+# Sinónimos para o valor canónico usado pela lógica das ações
+- synonym: tecnologia
+  examples: |
+    - eletrodomésticos
+    - eletrodomesticos
+    - eletrónica
+    - eletronica
+
+- synonym: casa de banho
+  examples: |
+    - wc
+    - sanitários
+    - casas de banho
+
+- synonym: saida_emergencia
+  examples: |
+    - saída de emergência
+    - saída de emergencia
+    - saida de emergencia
+
+- synonym: estacionamento
+  examples: |
+    - parque
+    - parque de estacionamento
+
+- synonym: info
+  examples: |
+    - balcão de informações
+    - balcao de informacoes
+    - receção
+    - rececao
+
+- synonym: tecnologia
+  examples: |
+    - eletrónica
+    - eletronica
+
+- synonym: roupa
+  examples: |
+    - moda

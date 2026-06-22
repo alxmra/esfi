@@ -1,0 +1,207 @@
+# Regras determinísticas tratadas pela RulePolicy
+
+rules:
+
+  - rule: Saudar
+    steps:
+      - intent: saudar
+      - action: utter_saudar
+
+  - rule: Despedir
+    steps:
+      - intent: despedir
+      - action: utter_despedir
+
+  - rule: Agradecer
+    steps:
+      - intent: agradecer
+      - action: utter_agradecer
+
+  - rule: Ajuda
+    steps:
+      - intent: ajuda
+      - action: utter_ajuda
+
+  - rule: Pedido para navegar (mostrar botões)
+    condition: []
+    steps:
+      - intent: navegar
+      - action: action_set_room
+
+  - rule: Onde estou
+    steps:
+      - intent: onde_estou
+      - action: action_where_am_i
+
+  - rule: FAQ da sala atual
+    steps:
+      - intent: faq_sala
+      - action: action_room_faq
+
+  - rule: Listar lojas
+    steps:
+      - intent: listar_lojas
+      - action: action_list_stores
+
+  - rule: Procurar por categoria
+    steps:
+      - intent: procurar_categoria
+      - action: action_list_stores
+
+  - rule: Informação de uma loja
+    steps:
+      - intent: info_loja
+      - action: action_store_info
+
+  - rule: Informação de um piso
+    steps:
+      - intent: info_piso
+      - action: action_room_faq
+
+  - rule: Restauração
+    steps:
+      - intent: info_restauracao
+      - action: action_restaurants
+
+  - rule: Estacionamento
+    steps:
+      - intent: info_estacionamento
+      - action: action_parking
+
+  - rule: Facilities (wc, saidas, entradas, info)
+    steps:
+      - intent: info_facility
+      - action: action_find_facility
+
+  - rule: Pedir direções
+    steps:
+      - intent: pedir_direcoes
+      - action: action_guide_to_place
+
+  - rule: Ver alertas
+    steps:
+      - intent: ver_alertas
+      - action: action_show_alerts
+
+  - rule: Responder a uma chamada/aviso
+    steps:
+      - intent: responder_chamada
+      - action: action_respond_to_paging
+
+  - rule: Admin - chamada por matricula
+    steps:
+      - intent: admin_paging
+      - action: action_admin_event
+
+  - rule: Admin - aviso geral
+    steps:
+      - intent: admin_broadcast
+      - action: action_admin_event
+
+  - rule: Admin - emergencia/evacuacao
+    steps:
+      - intent: admin_emergencia
+      - action: action_admin_event
+
+  - rule: Admin - limpar alertas
+    steps:
+      - intent: admin_limpar
+      - action: action_admin_event
+
+  - rule: Iniciar compra (ativar formulário)
+    steps:
+      - intent: comprar
+      - action: compra_form
+      - active_loop: compra_form
+
+  - rule: Submeter compra (formulário completo)
+    condition:
+      - active_loop: compra_form
+    steps:
+      - action: compra_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_submit_purchase
+
+  - rule: Iniciar reserva (mostrar áreas + ativar formulário)
+    steps:
+      - intent: reservar
+      - action: action_list_areas
+      - action: reserva_form
+      - active_loop: reserva_form
+
+  - rule: Submeter reserva (formulário completo)
+    condition:
+      - active_loop: reserva_form
+    steps:
+      - action: reserva_form
+      - active_loop: null
+      - slot_was_set:
+          - requested_slot: null
+      - action: action_submit_reserva
+
+  - rule: Ver ocupação das áreas
+    steps:
+      - intent: ver_mesas
+      - action: action_list_areas
+
+  - rule: Check-in numa área
+    steps:
+      - intent: checkin_area
+      - action: action_checkin
+
+  - rule: Sinto-me com sorte
+    steps:
+      - intent: sentir_sorte
+      - action: action_feel_lucky
+
+  - rule: Guardar estacionamento
+    steps:
+      - intent: guardar_carro
+      - action: action_save_parking
+
+  - rule: Onde estacionei
+    steps:
+      - intent: onde_estacionei
+      - action: action_where_parked
+
+  - rule: Adicionar destino
+    steps:
+      - intent: adicionar_destino
+      - action: action_add_destino
+
+  - rule: Ver os meus destinos
+    steps:
+      - intent: meus_destinos
+      - action: action_list_destinos
+
+  - rule: Ver agenda
+    steps:
+      - intent: ver_agenda
+      - action: action_agenda
+
+  - rule: Admin - definir ocupação
+    steps:
+      - intent: admin_ocupacao
+      - action: action_admin_event
+
+  - rule: Admin - agenda
+    steps:
+      - intent: admin_agenda
+      - action: action_admin_event
+
+  - rule: Admin - perdidos e achados
+    steps:
+      - intent: admin_perdido
+      - action: action_admin_event
+
+  - rule: Fora de escopo
+    steps:
+      - intent: fora_de_escopo
+      - action: utter_fora_de_escopo
+
+  - rule: Fallback de NLU (baixa confiança)
+    steps:
+      - intent: nlu_fallback
+      - action: utter_default

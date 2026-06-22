@@ -1,0 +1,297 @@
+# Domínio: intenções, entidades, slots, respostas e ações
+
+intents:
+  - saudar
+  - despedir
+  - afirmar
+  - negar
+  - agradecer
+  - ajuda
+  - listar_lojas
+  - info_loja
+  - procurar_categoria
+  - info_piso
+  - info_restauracao
+  - info_estacionamento
+  - info_facility
+  - pedir_direcoes
+  - navegar          # disparada pelos botões de mudança de sala
+  - onde_estou
+  - faq_sala
+  - ver_alertas
+  - responder_chamada
+  - fora_de_escopo
+  - comprar          # inicia o formulario de compra (Rasa Forms)
+  - informar         # responde a perguntas do formulario (item/quantidade)
+  - reservar         # inicia o formulario de reserva de mesa
+  - ver_mesas        # ocupação das áreas de mesas
+  - checkin_area     # "vou para X", incrementa ocupação
+  - sentir_sorte     # sugestao aleatoria
+  - guardar_carro    # memoriza onde estacionou
+  - onde_estacionei  # recorda onde estacionou
+  - adicionar_destino  # "lembra-me de ir a X"
+  - meus_destinos    # lista destinos memorizados
+  - ver_agenda       # agenda semanal de eventos
+  # Consola de Admin
+  - admin_paging
+  - admin_broadcast
+  - admin_emergencia
+  - admin_limpar
+  - admin_ocupacao   # define ocupação de uma área
+  - admin_agenda     # acrescenta evento a agenda
+  - admin_perdido    # publica em perdidos e achados
+
+# Entidades reconhecidas
+entities:
+  - place            # nome de loja / estabelecimento
+  - category         # roupa, tecnologia, restauracao, geral, misc
+  - facility         # casa de banho, saida_emergencia, entrada, saida, estacionamento, info, mesas
+  - floor            # piso: -1, 0, 1, 2, 3
+  - food             # tipo de comida / restaurante
+  - carplate         # matrícula XX-XX-XX
+  - room             # sala/zona alvo de navegação (payload dos botões)
+  - mensagem         # texto livre de um aviso (consola de Admin)
+  - target           # destino de uma chamada/aviso (consola de Admin)
+  - item             # artigo a comprar (formulário de compra)
+  - quantidade       # quantidade a comprar (formulário de compra)
+  - area             # área de mesas (reserva / check-in / ocupação)
+  - pessoas          # número de pessoas (reserva / ocupação)
+  - parking          # zona de estacionamento (ex.: Zona B)
+  - dia              # dia da semana (agenda)
+  - hora             # hora de um evento (agenda)
+
+# Slots: memória da conversa, persistem no tracker
+slots:
+  current_room:
+    type: text
+    initial_value: "Entrada Principal (Piso 0)"
+    influence_conversation: true
+    mappings:
+      - type: custom
+  requested_place:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: place
+  category:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: category
+  floor:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: floor
+  facility:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: facility
+  carplate:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: carplate
+
+  # Slots do formulário de compra
+  compra_loja:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: place
+      - type: from_text
+        conditions:
+          - active_loop: compra_form
+            requested_slot: compra_loja
+  compra_item:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: item
+        conditions:
+          - active_loop: compra_form
+            requested_slot: compra_item
+      - type: from_text
+        conditions:
+          - active_loop: compra_form
+            requested_slot: compra_item
+  compra_qty:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: quantidade
+        conditions:
+          - active_loop: compra_form
+            requested_slot: compra_qty
+      - type: from_text
+        conditions:
+          - active_loop: compra_form
+            requested_slot: compra_qty
+
+  # Slots do formulário de reserva de mesa
+  reserva_area:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: area
+      - type: from_text
+        conditions:
+          - active_loop: reserva_form
+            requested_slot: reserva_area
+  reserva_pessoas:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: from_entity
+        entity: pessoas
+        conditions:
+          - active_loop: reserva_form
+            requested_slot: reserva_pessoas
+      - type: from_text
+        conditions:
+          - active_loop: reserva_form
+            requested_slot: reserva_pessoas
+
+  # Memória de contexto: carro estacionado e destinos
+  parking_spot:
+    type: text
+    influence_conversation: false
+    mappings:
+      - type: custom
+  destinos:
+    type: list
+    influence_conversation: false
+    mappings:
+      - type: custom
+
+# Respostas estáticas. Algumas trazem botões de navegação
+responses:
+  utter_saudar:
+    - text: "Olá! Sou o assistente do Centro Comercial. Posso ajudar a encontrar lojas, restauração, casas de banho, estacionamento e saídas. Em que posso ajudar?"
+      buttons:
+        - title: "Ver lojas"
+          payload: "/listar_lojas"
+        - title: "Reservar mesa"
+          payload: "/reservar"
+        - title: "Ver mesas"
+          payload: "/ver_mesas"
+        - title: "Agenda da semana"
+          payload: "/ver_agenda"
+        - title: "Sinto-me com sorte"
+          payload: "/sentir_sorte"
+        - title: "Mudar de zona"
+          payload: "/navegar"
+
+  utter_despedir:
+    - text: "Até já! Boas compras no Centro Comercial."
+
+  utter_agradecer:
+    - text: "De nada! Precisa de mais alguma coisa?"
+
+  utter_ajuda:
+    - text: |
+        Posso ajudar com:
+        • Lojas por piso ou categoria (ex.: "lojas de tecnologia no piso 1")
+        • Informação de uma loja (ex.: "onde fica a Fnac?")
+        • Zona de restauração e estabelecimentos de comida
+        • Casas de banho, saídas de emergência, entradas/saídas e estacionamento
+        • Navegar entre zonas (botões) e saber onde está
+        • Ver avisos ativos do edifício (separador Alertas)
+      buttons:
+        - title: "Ver lojas"
+          payload: "/listar_lojas"
+        - title: "Mudar de zona"
+          payload: "/navegar"
+
+  utter_pedir_para_navegar:
+    - text: "Para onde quer ir? Escolha o piso (depois escolhe a loja/zona exata):"
+      buttons:
+        - title: "Piso 0 - Moda & Entrada"
+          payload: "/navegar{{\"floor\": \"0\"}}"
+        - title: "Piso 1 - Tecnologia"
+          payload: "/navegar{{\"floor\": \"1\"}}"
+        - title: "Piso 2 - Restauração"
+          payload: "/navegar{{\"floor\": \"2\"}}"
+        - title: "Piso 3 - Lazer & Misc"
+          payload: "/navegar{{\"floor\": \"3\"}}"
+        - title: "Piso -1 - Estacionamento"
+          payload: "/navegar{{\"floor\": \"-1\"}}"
+
+  utter_fora_de_escopo:
+    - text: "Desculpe, não percebi. Posso ajudar com lojas, restauração, casas de banho, saídas e estacionamento. Quer ver o menu de ajuda?"
+      buttons:
+        - title: "Ajuda"
+          payload: "/ajuda"
+
+  utter_default:
+    - text: "Não tenho a certeza do que precisa. Pode reformular ou escolher uma opção?"
+      buttons:
+        - title: "Ajuda"
+          payload: "/ajuda"
+
+  # Perguntas do formulário de compra
+  utter_ask_compra_loja:
+    - text: "Em que loja quer comprar? (ex.: Fnac, Worten, Zara, Continente, McDonald's)"
+  utter_ask_compra_item:
+    - text: "Que artigo deseja? Pode escolher no painel da loja ao lado ou escrever o nome."
+  utter_ask_compra_qty:
+    - text: "Quantas unidades?"
+
+  utter_ask_reserva_area:
+    - text: "Em que área quer reservar mesa? Veja a ocupação no painel ao lado."
+  utter_ask_reserva_pessoas:
+    - text: "Para quantas pessoas?"
+
+# Formulários: conversas guiadas que recolhem slots obrigatórios
+forms:
+  compra_form:
+    required_slots:
+      - compra_loja
+      - compra_item
+      - compra_qty
+  reserva_form:
+    required_slots:
+      - reserva_area
+      - reserva_pessoas
+
+# Ações personalizadas, implementadas no action server
+actions:
+  - action_set_room
+  - action_list_stores
+  - action_store_info
+  - action_find_facility
+  - action_guide_to_place
+  - action_restaurants
+  - action_parking
+  - action_where_am_i
+  - action_room_faq
+  - action_show_alerts
+  - action_respond_to_paging
+  - action_admin_event
+  - validate_compra_form
+  - action_submit_purchase
+  - action_list_areas
+  - validate_reserva_form
+  - action_submit_reserva
+  - action_checkin
+  - action_feel_lucky
+  - action_save_parking
+  - action_where_parked
+  - action_add_destino
+  - action_list_destinos
+  - action_agenda
+  - action_default_fallback
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

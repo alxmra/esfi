@@ -1,0 +1,69 @@
+# Conversas multi-turno que treinam a TEDPolicy
+
+stories:
+
+  - story: tour típico - chegada e exploração
+    steps:
+      - intent: saudar
+      - action: utter_saudar
+      - intent: listar_lojas
+      - action: action_list_stores
+      - intent: info_loja
+        entities:
+          - place: "Fnac"
+      - action: action_store_info
+      - intent: pedir_direcoes
+        entities:
+          - place: "Fnac"
+      - action: action_guide_to_place
+
+  - story: explorar por categoria e mudar de piso
+    steps:
+      - intent: procurar_categoria
+        entities:
+          - category: "tecnologia"
+      - action: action_list_stores
+      - intent: navegar
+        entities:
+          - room: "Piso 1 - Tecnologia"
+      - action: action_set_room
+      - intent: faq_sala
+      - action: action_room_faq
+
+  - story: comer e depois casa de banho
+    steps:
+      - intent: info_restauracao
+      - action: action_restaurants
+      - intent: info_facility
+        entities:
+          - facility: "casa de banho"
+      - action: action_find_facility
+
+  - story: responder a um aviso de chamada e ser orientado
+    steps:
+      - intent: ver_alertas
+      - action: action_show_alerts
+      - intent: responder_chamada
+        entities:
+          - carplate: "00-AA-00"
+      - action: action_respond_to_paging
+      - intent: afirmar
+      - action: action_guide_to_place
+
+  - story: perdido - onde estou e para onde ir
+    steps:
+      - intent: onde_estou
+      - action: action_where_am_i
+      - intent: navegar
+        entities:
+          - room: "Piso 2 - Restauração"
+      - action: action_set_room
+      - intent: info_restauracao
+      - action: action_restaurants
+
+  - story: estacionamento
+    steps:
+      - intent: saudar
+      - action: utter_saudar
+      - intent: info_estacionamento
+      - action: action_parking

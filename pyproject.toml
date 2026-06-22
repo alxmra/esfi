@@ -1,0 +1,14 @@
+[project]
+name = "mall-assistant"
+version = "0.1.0"
+description = "Assistente conversacional de centro comercial (Rasa Open Source, PT-PT)"
+readme = "README.md"
+# Rasa 3.6.x exige Python >=3.8,<3.11
+requires-python = ">=3.10,<3.11"
+
+dependencies = [
+    "rasa==3.6.21",
+]
+
+[tool.uv]
+python-preference = "managed"

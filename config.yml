@@ -1,0 +1,42 @@
+# Configuração do assistente. Rasa Open Source 3.6.x, língua pt
+recipe: default.v1
+assistant_id: mall_assistant_pt
+
+language: pt
+
+# Pipeline de NLU
+pipeline:
+  - name: WhitespaceTokenizer
+  - name: RegexFeaturizer
+    case_sensitive: false
+  - name: LexicalSyntacticFeaturizer
+  - name: CountVectorsFeaturizer
+  # N-gramas de carateres, para robustez a erros e flexão PT
+  - name: CountVectorsFeaturizer
+    analyzer: char_wb
+    min_ngram: 1
+    max_ngram: 4
+  # Classifica intenção e extrai entidades
+  - name: DIETClassifier
+    epochs: 100
+    constrain_similarities: true
+  - name: RegexEntityExtractor
+    case_sensitive: false
+    use_lookup_tables: true
+    use_regexes: true
+  - name: EntitySynonymMapper
+  - name: FallbackClassifier
+    threshold: 0.4
+    ambiguity_threshold: 0.1
+
+# Policies de gestão de diálogo
+policies:
+  - name: RulePolicy
+    core_fallback_threshold: 0.4
+    core_fallback_action_name: action_default_fallback
+  - name: MemoizationPolicy
+    max_history: 5
+  - name: TEDPolicy
+    max_history: 5
+    epochs: 100
+    constrain_similarities: true

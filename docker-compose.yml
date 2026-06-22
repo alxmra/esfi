@@ -1,0 +1,57 @@
+# Stack em containers: action-server (5055), rasa (5005), web (8080)
+#
+# Treinar o modelo:  docker compose run --rm rasa train
+# Arrancar tudo:     docker compose up   (http://localhost:8080)
+
+services:
+  action-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.actions
+    image: mall-assistant-actions:3.6.21
+    # uid/gid do host: precisa de escrever em alerts/ no volume partilhado
+    user: "${UID:-1000}:${GID:-1000}"
+    # Alcançado só pelo Rasa na rede do compose, sem porta no host
+    expose:
+      - "5055"
+    volumes:
+      - ./alerts:/app/alerts
+    restart: unless-stopped
+
+  rasa:
+    image: rasa/rasa:3.6.21
+    working_dir: /app
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/app
+    ports:
+      - "5005:5005"
+    command:
+      - run
+      - --enable-api
+      - --cors
+      - "*"
+      - --endpoints
+      - docker/endpoints.yml
+    depends_on:
+      - action-server
+    # Saudável só quando o modelo está carregado (/status responde 200)
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:5005/status').getcode()==200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    image: mall-assistant-web:0.1.0
+    ports:
+      - "8080:80"
+    depends_on:
+      rasa:
+        condition: service_healthy
+    restart: unless-stopped

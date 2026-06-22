@@ -1,0 +1,4 @@
+# Servidor de ações (custom actions) onde o Rasa Core
+# chama as ações Python definidas em actions/actions.py
+action_endpoint:
+  url: "http://localhost:5055/webhook"

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "a1",
+    "tipo": "Chamada",
+    "mensagem": "Solicita-se ao proprietário do veículo com a matrícula 00-AA-00 que se dirija à receção.",
+    "carplate": "00-AA-00",
+    "target": "Balcão de Informações (Piso 0)",
+    "active": true
+  },
+  {
+    "id": "a2",
+    "tipo": "Aviso",
+    "mensagem": "A loja Primark encerra hoje às 22h00, mais cedo do que o habitual.",
+    "active": true
+  },
+  {
+    "id": "a17820544092",
+    "active": true,
+    "tipo": "Emergência",
+    "mensagem": "Simulação de evacuação. Dirija-se à saída de emergência mais próxima seguindo a sinalética verde e as instruções da segurança.",
+    "target": "Saída de emergência"
+  },
+  {
+    "id": "a17821323044",
+    "active": true,
+    "tipo": "Emergência",
+    "mensagem": "Simulação de evacuação. Dirija-se à saída de emergência mais próxima seguindo a sinalética verde e as instruções da segurança.",
+    "target": "Saída de emergência"
+  },
+  {
+    "id": "a17821380815",
+    "active": true,
+    "tipo": "Emergência",
+    "mensagem": "Simulação de evacuação. Dirija-se à saída de emergência mais próxima seguindo a sinalética verde e as instruções da segurança.",
+    "target": "Saída de emergência"
+  }
+]

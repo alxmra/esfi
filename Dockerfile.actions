@@ -1,0 +1,8 @@
+# Action server. A tag 3.6.2 do rasa-sdk é compatível com o Rasa 3.6.21
+FROM rasa/rasa-sdk:3.6.2
+
+WORKDIR /app
+
+COPY actions ./actions
+# alerts/ é montado como volume no compose; o default serve para correr sem ele
+COPY alerts ./alerts

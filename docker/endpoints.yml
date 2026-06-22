@@ -1,0 +1,4 @@
+# Endpoints para execução em Docker: o action server é alcançado pelo nome do
+# serviço na rede do compose (não por localhost)
+action_endpoint:
+  url: "http://action-server:5055/webhook"

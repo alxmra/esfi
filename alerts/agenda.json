@@ -1,0 +1,7 @@
+[
+  { "dia": "Segunda", "hora": "18h00", "titulo": "Showcooking na Praça de Alimentação", "local": "Praça de Alimentação (Piso 2)" },
+  { "dia": "Quarta", "hora": "16h00", "titulo": "Hora do conto para crianças", "local": "Note! (Piso 3)" },
+  { "dia": "Sexta", "hora": "21h30", "titulo": "Concerto acústico", "local": "Terraço com mesas (Piso 3)" },
+  { "dia": "Sábado", "hora": "11h00", "titulo": "Workshop de robótica", "local": "Fnac (Piso 1)" },
+  { "dia": "Domingo", "hora": "15h00", "titulo": "Desfile de moda", "local": "Piso 0 - Moda" }
+]

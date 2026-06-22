@@ -1,0 +1,10 @@
+# Front-end Svelte (Vite): build com Node, servir o dist/ com nginx
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY webui/package.json webui/package-lock.json* ./
+RUN npm install
+COPY webui/ ./
+RUN npm run build
+
+FROM nginx:alpine
+COPY --from=build /app/dist /usr/share/nginx/html

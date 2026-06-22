@@ -23,7 +23,24 @@ uv sync                        # installs rasa
 uv run rasa train              # generates a model in models/
 ```
 
-## Run (3 terminals)
+## Run with Docker (recommended)
+
+Full stack in containers: action server, Rasa (REST API) and web front-end.
+
+```bash
+docker compose run --rm rasa train     # trains the model (writes to ./models)
+docker compose up                      # starts the 3 services
+# open http://localhost:8080
+```
+
+Injecting a notice still works on the host (shared `alerts/` volume):
+
+```bash
+uv run python alerts/push_alert.py 12-AB-34
+```
+
+
+## Direct Run (3 terminals)
 
 ```bash
 # Terminal A - action server (custom actions)
@@ -45,22 +62,6 @@ Command-line testing alternative: `uv run rasa shell`.
 uv run python alerts/push_alert.py 12-AB-34
 uv run python alerts/push_alert.py --msg "Spill on Floor 2, avoid the central area." --tipo Aviso
 uv run python alerts/push_alert.py --clear
-```
-
-## Docker (alternative to uv)
-
-Full stack in containers: action server, Rasa (REST API) and web front-end.
-
-```bash
-docker compose run --rm rasa train     # trains the model (writes to ./models)
-docker compose up                      # starts the 3 services
-# open http://localhost:8080
-```
-
-Injecting a notice still works on the host (shared `alerts/` volume):
-
-```bash
-uv run python alerts/push_alert.py 12-AB-34
 ```
 
 ## Structure
